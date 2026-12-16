@@ -1,0 +1,579 @@
+{
+ "title": "Context engine: search + grounding over any folder of binary files (2-D)",
+ "source": {
+  "repo": "cluster",
+  "path": ".github/REPL/fix.archive/context.engine.architecture.md",
+  "commit": "50fff1f7",
+  "diagrams": 2
+ },
+ "flow_all": [
+  "e_AW_AF",
+  "e_AF_AC",
+  "e_AC_AD",
+  "e_AD_AP",
+  "e_AP_AA",
+  "e_AA_AX"
+ ],
+ "groups": [
+  {
+   "id": "fetch",
+   "label": "Fetch (purl)",
+   "color": "#58C4DD"
+  },
+  {
+   "id": "streams",
+   "label": "bin2md: two streams + SQLite",
+   "color": "#83C167"
+  },
+  {
+   "id": "ask",
+   "label": "prg: search + join",
+   "color": "#9A72AC"
+  },
+  {
+   "id": "out",
+   "label": "ctxcore -> Excel",
+   "color": "#FC6255"
+  },
+  {
+   "id": "b2m",
+   "label": "Inside bin2md: parse into two streams",
+   "color": "#F0AC5F"
+  },
+  {
+   "id": "sem",
+   "label": "Inside bin2md: four semantic steps",
+   "color": "#5CD0B3"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "AW",
+   "box": 0,
+   "group": "fetch",
+   "label": "Sources",
+   "sub": "web, mail, Teams, OneDrive",
+   "source_label": "sources",
+   "pos": [
+    -24.3,
+    0
+   ],
+   "size": [
+    5,
+    1.9
+   ]
+  },
+  {
+   "id": "AF",
+   "box": 1,
+   "group": "fetch",
+   "label": "Folder",
+   "sub": "any binary files",
+   "source_label": "folder",
+   "pos": [
+    -16.2,
+    0
+   ],
+   "size": [
+    5,
+    1.9
+   ]
+  },
+  {
+   "id": "AT",
+   "box": 2,
+   "group": "streams",
+   "label": "Token stream",
+   "sub": "name.prg.md",
+   "source_label": "token stream .prg.md",
+   "pos": [
+    -5.4,
+    6
+   ],
+   "size": [
+    5,
+    1.9
+   ]
+  },
+  {
+   "id": "AC",
+   "box": 3,
+   "group": "streams",
+   "label": "Cell stream",
+   "sub": "name.prg.jsonl",
+   "source_label": "cell stream .prg.jsonl",
+   "pos": [
+    -5.4,
+    -4
+   ],
+   "size": [
+    5,
+    1.9
+   ]
+  },
+  {
+   "id": "AS",
+   "box": 4,
+   "group": "streams",
+   "label": "Schema + joins",
+   "sub": "schema.prg.json, fk",
+   "source_label": "schema + joins",
+   "pos": [
+    2.7,
+    0.5
+   ],
+   "size": [
+    5,
+    1.9
+   ]
+  },
+  {
+   "id": "AD",
+   "box": 5,
+   "group": "streams",
+   "label": "SQLite",
+   "sub": "case.prg.db",
+   "source_label": "SQLite case.prg.db",
+   "pos": [
+    2.7,
+    -8
+   ],
+   "size": [
+    5,
+    1.9
+   ]
+  },
+  {
+   "id": "AQ",
+   "box": 6,
+   "group": "ask",
+   "label": "Question",
+   "sub": "the model states it",
+   "source_label": "question",
+   "pos": [
+    12.15,
+    7
+   ],
+   "size": [
+    5,
+    1.9
+   ]
+  },
+  {
+   "id": "AP",
+   "box": 7,
+   "group": "ask",
+   "label": "prg ask",
+   "sub": "rg + SQL + jq",
+   "source_label": "prg ask",
+   "pos": [
+    12.15,
+    0
+   ],
+   "size": [
+    5,
+    1.9
+   ]
+  },
+  {
+   "id": "AA",
+   "box": 8,
+   "group": "ask",
+   "label": "answer.json",
+   "sub": "cells with addresses",
+   "source_label": "answer.json",
+   "pos": [
+    21.6,
+    0
+   ],
+   "size": [
+    5,
+    1.9
+   ]
+  },
+  {
+   "id": "AX",
+   "box": 9,
+   "group": "out",
+   "label": "Excel",
+   "sub": "written by ctxcore",
+   "source_label": "Excel",
+   "pos": [
+    31.05,
+    0
+   ],
+   "size": [
+    5,
+    1.9
+   ]
+  },
+  {
+   "id": "BF",
+   "box": 10,
+   "group": "b2m",
+   "label": "Any document",
+   "sub": "pdf docx pptx xlsx ...",
+   "source_label": "any document",
+   "pos": [
+    -24.3,
+    -24
+   ],
+   "size": [
+    5,
+    1.9
+   ]
+  },
+  {
+   "id": "BZ",
+   "box": 11,
+   "group": "b2m",
+   "label": "Sniff + unzip + parse",
+   "sub": "one C process",
+   "source_label": "sniff + unzip + parse",
+   "pos": [
+    -16.2,
+    -24
+   ],
+   "size": [
+    5,
+    1.9
+   ]
+  },
+  {
+   "id": "BB",
+   "box": 12,
+   "group": "b2m",
+   "label": "Blocks",
+   "sub": "headings, paragraphs, tables as text",
+   "source_label": "blocks: headings, paragraphs, lists, tables as text",
+   "pos": [
+    -8.1,
+    -20
+   ],
+   "size": [
+    5,
+    1.9
+   ]
+  },
+  {
+   "id": "BG",
+   "box": 13,
+   "group": "b2m",
+   "label": "Grid",
+   "sub": "every cell: r, c, type, A1",
+   "source_label": "grid: every table cell with r, c, type, A1 address",
+   "pos": [
+    -8.1,
+    -28
+   ],
+   "size": [
+    5,
+    1.9
+   ]
+  },
+  {
+   "id": "BTS",
+   "box": 14,
+   "group": "b2m",
+   "label": "TOKEN STREAM",
+   "sub": "name.prg.md, for rg",
+   "source_label": "TOKEN STREAM  name.prg.md  -- for rg / reading",
+   "pos": [
+    0.0,
+    -20
+   ],
+   "size": [
+    5,
+    1.9
+   ]
+  },
+  {
+   "id": "BCS",
+   "box": 15,
+   "group": "b2m",
+   "label": "CELL STREAM",
+   "sub": "name.prg.jsonl, k=cell rows",
+   "source_label": "CELL STREAM  name.prg.jsonl  -- k=cell rows",
+   "pos": [
+    0.0,
+    -28
+   ],
+   "size": [
+    5,
+    1.9
+   ]
+  },
+  {
+   "id": "BTI",
+   "box": 16,
+   "group": "sem",
+   "label": "1 Type inference",
+   "sub": "declared type, strict numbers",
+   "source_label": "1 semantic type inference: declared type, strict number grammar, header row",
+   "pos": [
+    8.1,
+    -28
+   ],
+   "size": [
+    5,
+    1.9
+   ]
+  },
+  {
+   "id": "BJC",
+   "box": 17,
+   "group": "sem",
+   "label": "2 Semantic join",
+   "sub": "value overlap, never names",
+   "source_label": "2 semantic join: value overlap, never header names",
+   "pos": [
+    8.1,
+    -34
+   ],
+   "size": [
+    5,
+    1.9
+   ]
+  },
+  {
+   "id": "BSCH",
+   "box": 18,
+   "group": "sem",
+   "label": "3 Semantic schema",
+   "sub": "schema.prg.json, fk",
+   "source_label": "3 semantic schema: schema.prg.json, fk",
+   "pos": [
+    17.55,
+    -34
+   ],
+   "size": [
+    5,
+    1.9
+   ]
+  },
+  {
+   "id": "BDB",
+   "box": 19,
+   "group": "sem",
+   "label": "case.prg.db",
+   "sub": "SQLite",
+   "source_label": "case.prg.db: SQLite",
+   "pos": [
+    17.55,
+    -28
+   ],
+   "size": [
+    5,
+    1.9
+   ]
+  },
+  {
+   "id": "BDSC",
+   "box": 20,
+   "group": "sem",
+   "label": "4 Discovery",
+   "sub": "catalog, query loop, MCP",
+   "source_label": "4 discovery: catalog, --query-loop, MCP",
+   "pos": [
+    27.0,
+    -28
+   ],
+   "size": [
+    5,
+    1.9
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e_AW_AF",
+   "from": "AW",
+   "to": "AF",
+   "label": "purl",
+   "dashed": false
+  },
+  {
+   "id": "e_AF_AT",
+   "from": "AF",
+   "to": "AT",
+   "label": "bin2md",
+   "dashed": false
+  },
+  {
+   "id": "e_AF_AC",
+   "from": "AF",
+   "to": "AC",
+   "label": "bin2md",
+   "dashed": false
+  },
+  {
+   "id": "e_AC_AS",
+   "from": "AC",
+   "to": "AS",
+   "label": "bin2md: types, joins",
+   "dashed": false
+  },
+  {
+   "id": "e_AC_AD",
+   "from": "AC",
+   "to": "AD",
+   "label": "bin2md --cells-db",
+   "dashed": false
+  },
+  {
+   "id": "e_AQ_AP",
+   "from": "AQ",
+   "to": "AP",
+   "label": "",
+   "dashed": false
+  },
+  {
+   "id": "e_AT_AP",
+   "from": "AT",
+   "to": "AP",
+   "label": "rg",
+   "dashed": false
+  },
+  {
+   "id": "e_AS_AP",
+   "from": "AS",
+   "to": "AP",
+   "label": "fk",
+   "dashed": false
+  },
+  {
+   "id": "e_AD_AP",
+   "from": "AD",
+   "to": "AP",
+   "label": "SQL cells",
+   "dashed": false
+  },
+  {
+   "id": "e_AP_AA",
+   "from": "AP",
+   "to": "AA",
+   "label": "",
+   "dashed": false
+  },
+  {
+   "id": "e_AA_AX",
+   "from": "AA",
+   "to": "AX",
+   "label": "ctxcore",
+   "dashed": false
+  },
+  {
+   "id": "e_BF_BZ",
+   "from": "BF",
+   "to": "BZ",
+   "label": "",
+   "dashed": false
+  },
+  {
+   "id": "e_BZ_BB",
+   "from": "BZ",
+   "to": "BB",
+   "label": "",
+   "dashed": false
+  },
+  {
+   "id": "e_BZ_BG",
+   "from": "BZ",
+   "to": "BG",
+   "label": "",
+   "dashed": false
+  },
+  {
+   "id": "e_BB_BTS",
+   "from": "BB",
+   "to": "BTS",
+   "label": "",
+   "dashed": false
+  },
+  {
+   "id": "e_BG_BCS",
+   "from": "BG",
+   "to": "BCS",
+   "label": "",
+   "dashed": false
+  },
+  {
+   "id": "e_BCS_BTI",
+   "from": "BCS",
+   "to": "BTI",
+   "label": "",
+   "dashed": false
+  },
+  {
+   "id": "e_BTI_BJC",
+   "from": "BTI",
+   "to": "BJC",
+   "label": "",
+   "dashed": false
+  },
+  {
+   "id": "e_BJC_BSCH",
+   "from": "BJC",
+   "to": "BSCH",
+   "label": "",
+   "dashed": false
+  },
+  {
+   "id": "e_BSCH_BDB",
+   "from": "BSCH",
+   "to": "BDB",
+   "label": "bin2md",
+   "dashed": false
+  },
+  {
+   "id": "e_BDB_BDSC",
+   "from": "BDB",
+   "to": "BDSC",
+   "label": "",
+   "dashed": false
+  }
+ ],
+ "regions": [
+  {
+   "id": "main",
+   "label": "1. The whole structure",
+   "nodes": [
+    "AW",
+    "AF",
+    "AT",
+    "AC",
+    "AS",
+    "AD",
+    "AQ",
+    "AP",
+    "AA",
+    "AX"
+   ],
+   "at": [
+    -26.5,
+    11.5
+   ]
+  },
+  {
+   "id": "inside",
+   "label": "2. bin2md: the two streams",
+   "nodes": [
+    "BF",
+    "BZ",
+    "BB",
+    "BG",
+    "BTS",
+    "BCS",
+    "BTI",
+    "BJC",
+    "BSCH",
+    "BDB",
+    "BDSC"
+   ],
+   "at": [
+    -26.5,
+    -15.5
+   ]
+  }
+ ]
+}

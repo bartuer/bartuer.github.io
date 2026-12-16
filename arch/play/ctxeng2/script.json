@@ -1,0 +1,332 @@
+{
+ "title": "Context engine architecture",
+ "grounding": "cluster .github/REPL/fix.archive/context.engine.architecture.md @50fff1f7",
+ "max_audio_s": 180,
+ "chapters": [
+  {
+   "id": "c1",
+   "title": "The big picture",
+   "sentences": [
+    {
+     "id": "c1s1",
+     "text": "This is the context engine: search and grounding over any folder of binary files.",
+     "focus": [],
+     "zh": "这是上下文引擎：对任意存放二进制文件的文件夹进行搜索与溯源。"
+    },
+    {
+     "id": "c1s2",
+     "text": "Four small parts: purl fetches, bin2md makes two streams, prg searches and joins them, ctxcore writes Excel.",
+     "focus": [
+      "AW",
+      "AF",
+      "AP",
+      "AX"
+     ],
+     "cue": "flow_all",
+     "zh": "它由4个小部件组成：purl 负责获取，bin2md 生成两条流，prg 负责搜索并将两者关联，ctxcore 负责写入 Excel。"
+    },
+    {
+     "id": "c1s3",
+     "text": "No model sits on the data path. The model only states the question.",
+     "focus": [
+      "AQ",
+      "AP"
+     ],
+     "zh": "数据路径上没有模型。模型只负责提出问题。"
+    },
+    {
+     "id": "c1s4",
+     "text": "Every number that comes back carries its file, its sheet and its cell address.",
+     "focus": [
+      "AA",
+      "AX"
+     ],
+     "zh": "返回的每个数字都带有其所在的文件、工作表和单元格地址。"
+    }
+   ],
+   "title_zh": "全局概览"
+  },
+  {
+   "id": "c2",
+   "title": "Fetch and parse",
+   "sentences": [
+    {
+     "id": "c2s1",
+     "text": "purl reads a recipe: JSON with an endpoint, a query and jq paths.",
+     "focus": [
+      "AW",
+      "AF"
+     ],
+     "cue": "flow:e_AW_AF",
+     "card": "purl",
+     "zh": "purl 读取一份配方：一个包含接口地址、查询和 jq 路径的 JSON。"
+    },
+    {
+     "id": "c2s2",
+     "text": "curl and jq run it, and the files land in one folder.",
+     "focus": [
+      "AW",
+      "AF"
+     ],
+     "cue": "flow:e_AW_AF",
+     "zh": "由 curl 和 jq 执行，文件统一存入一个文件夹。"
+    },
+    {
+     "id": "c2s3",
+     "text": "bin2md, one C process, turns ten document kinds into two streams.",
+     "focus": [
+      "AF",
+      "AT",
+      "AC"
+     ],
+     "zh": "bin2md 是单个 C 进程，能把10种文档转换成两条流。"
+    },
+    {
+     "id": "c2s4",
+     "text": "The token stream is markdown, for rg: where is it said?",
+     "focus": [
+      "AF",
+      "AT"
+     ],
+     "cue": "flow:e_AF_AT",
+     "card": "tok",
+     "zh": "文本流是 markdown，供 rg 使用，回答“在哪里提到”。"
+    },
+    {
+     "id": "c2s5",
+     "text": "The cell stream has one row per cell, with its value, type and address.",
+     "focus": [
+      "AF",
+      "AC"
+     ],
+     "cue": "flow:e_AF_AC",
+     "card": "cell",
+     "zh": "单元格流每个单元格占一行，包含值、类型和地址。"
+    }
+   ],
+   "title_zh": "获取与解析"
+  },
+  {
+   "id": "c3",
+   "title": "Inside bin2md",
+   "sentences": [
+    {
+     "id": "c3s1",
+     "text": "Inside, bin2md sniffs, unzips and parses each file into blocks and a grid.",
+     "focus": [
+      "BF",
+      "BZ",
+      "BB",
+      "BG"
+     ],
+     "zh": "在内部，bin2md 对每个文件进行类型嗅探、解压和解析，生成区块和网格。"
+    },
+    {
+     "id": "c3s2",
+     "text": "Blocks become the token stream; the grid becomes the cell stream.",
+     "focus": [
+      "BB",
+      "BTS",
+      "BG",
+      "BCS"
+     ],
+     "cue": "flow:e_BG_BCS",
+     "zh": "区块构成文本流，网格构成单元格流。"
+    },
+    {
+     "id": "c3s3",
+     "text": "Step one, types: a cell keeps the type its source declared, so 0417 stays text.",
+     "focus": [
+      "BCS",
+      "BTI"
+     ],
+     "cue": "flow:e_BCS_BTI",
+     "card": "type",
+     "zh": "第1步，类型：单元格保留源文件声明的类型，所以 0417 仍是文本。"
+    },
+    {
+     "id": "c3s4",
+     "text": "Step two, joins: columns pair by measured value overlap, never by header names.",
+     "focus": [
+      "BTI",
+      "BJC"
+     ],
+     "cue": "flow:e_BTI_BJC",
+     "card": "join",
+     "zh": "第2步，关联：列按实测的值重叠度配对，从不依据表头名称。"
+    },
+    {
+     "id": "c3s5",
+     "text": "Step three, the schema file lists tables, columns, types and foreign keys; their ids are live jq paths.",
+     "focus": [
+      "BJC",
+      "BSCH"
+     ],
+     "cue": "flow:e_BJC_BSCH",
+     "card": "fk",
+     "zh": "第3步，schema 文件列出表、列、类型和外键；它们的 id 都是可直接执行的 jq 路径。"
+    },
+    {
+     "id": "c3s6",
+     "text": "Step four, discovery: a catalog, a query loop and an MCP server let an agent find every table.",
+     "focus": [
+      "BSCH",
+      "BDB",
+      "BDSC"
+     ],
+     "cue": "flow:e_BDB_BDSC",
+     "zh": "第4步，发现：借助目录、查询循环和 MCP 服务器，智能体能找到每一张表。"
+    }
+   ],
+   "title_zh": "深入 bin2md"
+  },
+  {
+   "id": "c4",
+   "title": "Ask: prg",
+   "sentences": [
+    {
+     "id": "c4s1",
+     "text": "Now the model states a question, and prg ask takes it.",
+     "focus": [
+      "AQ",
+      "AP"
+     ],
+     "cue": "flow:e_AQ_AP",
+     "zh": "现在模型提出问题，由 prg ask 接收。"
+    },
+    {
+     "id": "c4s2",
+     "text": "rg finds where a term is said in the token stream.",
+     "focus": [
+      "AT",
+      "AP"
+     ],
+     "cue": "flow:e_AT_AP",
+     "zh": "rg 在文本流中查找某个术语在哪里被提到。"
+    },
+    {
+     "id": "c4s3",
+     "text": "Foreign keys let one SQL query join facts from different files.",
+     "focus": [
+      "AS",
+      "AP"
+     ],
+     "cue": "flow:e_AS_AP",
+     "zh": "借助外键，一条 SQL 查询就能关联来自不同文件的事实。"
+    },
+    {
+     "id": "c4s4",
+     "text": "SQL over case.prg.db returns the cells, each with its address.",
+     "focus": [
+      "AD",
+      "AP"
+     ],
+     "cue": "flow:e_AD_AP",
+     "card": "sql",
+     "zh": "对 case.prg.db 执行 SQL，返回各个单元格，每个都附带地址。"
+    },
+    {
+     "id": "c4s5",
+     "text": "Native SQL matches the jq oracle on 3.6 million addressed cells, with zero difference.",
+     "focus": [
+      "AD",
+      "AP"
+     ],
+     "zh": "在360万个带地址的单元格上，原生 SQL 与 jq 基准结果完全一致，差异为0。"
+    }
+   ],
+   "title_zh": "提问：prg"
+  },
+  {
+   "id": "c5",
+   "title": "Answer and write",
+   "sentences": [
+    {
+     "id": "c5s1",
+     "text": "prg writes answer.json: every value with its file, sheet and cell.",
+     "focus": [
+      "AP",
+      "AA"
+     ],
+     "cue": "flow:e_AP_AA",
+     "card": "answer",
+     "zh": "prg 写出 answer.json：每个值都附带文件、工作表和单元格。"
+    },
+    {
+     "id": "c5s2",
+     "text": "Addresses, not prose: a cell from a workbook carries its own address.",
+     "focus": [
+      "AA"
+     ],
+     "zh": "靠地址，而非文字描述：来自工作簿的单元格自带地址。"
+    },
+    {
+     "id": "c5s3",
+     "text": "ctxcore generates short Office.js scripts and writes each value at that address.",
+     "focus": [
+      "AA",
+      "AX"
+     ],
+     "cue": "flow:e_AA_AX",
+     "card": "ctxcore",
+     "zh": "ctxcore 生成简短的 Office.js 脚本，把每个值写到对应地址。"
+    },
+    {
+     "id": "c5s4",
+     "text": "A readback then verifies what was written.",
+     "focus": [
+      "AX"
+     ],
+     "zh": "随后通过回读校验写入的内容。"
+    }
+   ],
+   "title_zh": "回答与写入"
+  },
+  {
+   "id": "c6",
+   "title": "Fast and trustworthy",
+   "sentences": [
+    {
+     "id": "c6s1",
+     "text": "Twelve mixed documents become twenty-seven tables in 0.09 seconds.",
+     "focus": [
+      "BF",
+      "BDB"
+     ],
+     "zh": "12份混合文档在0.09秒内变成27张表。"
+    },
+    {
+     "id": "c6s2",
+     "text": "A query takes about eight to eleven milliseconds on a warm database.",
+     "focus": [
+      "AD",
+      "AP"
+     ],
+     "zh": "在热数据库上，一次查询约需8到11毫秒。"
+    },
+    {
+     "id": "c6s3",
+     "text": "SQLite, jq, rg and GNU parallel do the work: no service to run.",
+     "focus": [
+      "AD",
+      "AP",
+      "AT"
+     ],
+     "zh": "工作由 SQLite、jq、rg 和 GNU parallel 完成，无需运行任何服务。"
+    },
+    {
+     "id": "c6s4",
+     "text": "And a query written for a workbook also runs on a Word table or a slide table.",
+     "focus": [
+      "AC",
+      "AD",
+      "AP"
+     ],
+     "cue": "flow_all",
+     "zh": "而且为工作簿编写的查询，同样可以在 Word 表格或幻灯片表格上运行。"
+    }
+   ],
+   "title_zh": "快速且可信"
+  }
+ ]
+}

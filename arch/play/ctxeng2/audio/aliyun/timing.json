@@ -1,0 +1,175 @@
+{
+ "clips": {
+  "c1s1": {
+   "dur": 5.68,
+   "sha1": "9af90d08544a22b8961c8706535503a186b62ac6",
+   "bytes": 272684,
+   "file": "c1s1.wav"
+  },
+  "c1s2": {
+   "dur": 10.96,
+   "sha1": "68f20680242b99387ea7c25ba1b08ff85ef330a4",
+   "bytes": 526124,
+   "file": "c1s2.wav"
+  },
+  "c1s3": {
+   "dur": 4.72,
+   "sha1": "c5744cffea063236bce5cfeb9274249e8bc005ff",
+   "bytes": 226604,
+   "file": "c1s3.wav"
+  },
+  "c1s4": {
+   "dur": 5.36,
+   "sha1": "95e5647777297a1aab1964f168d5cdcbcb784a76",
+   "bytes": 257324,
+   "file": "c1s4.wav"
+  },
+  "c2s1": {
+   "dur": 6.16,
+   "sha1": "deae355c7736d9e7328d32bc0b46004d02de5080",
+   "bytes": 295724,
+   "file": "c2s1.wav"
+  },
+  "c2s2": {
+   "dur": 3.44,
+   "sha1": "7dcdac6f73d43585d78ae5a0f675bc6412e87ede",
+   "bytes": 165164,
+   "file": "c2s2.wav"
+  },
+  "c2s3": {
+   "dur": 6.64,
+   "sha1": "db07c5c4017ae0b1891cf18ebc5e37805eac2f47",
+   "bytes": 318764,
+   "file": "c2s3.wav"
+  },
+  "c2s4": {
+   "dur": 4.96,
+   "sha1": "c91bf1cc4dc42985c97d5ddeed95abc60715f5f9",
+   "bytes": 238124,
+   "file": "c2s4.wav"
+  },
+  "c2s5": {
+   "dur": 5.2,
+   "sha1": "ee64f0b853e7ab64bb010368787c1437cea4d352",
+   "bytes": 249644,
+   "file": "c2s5.wav"
+  },
+  "c3s1": {
+   "dur": 6.08,
+   "sha1": "909372c2ff23cb86e8c06d1955d924a0258570ef",
+   "bytes": 291884,
+   "file": "c3s1.wav"
+  },
+  "c3s2": {
+   "dur": 4.08,
+   "sha1": "f01df3c5b4c13c596080a6ab342f2a3b90cc0d21",
+   "bytes": 195884,
+   "file": "c3s2.wav"
+  },
+  "c3s3": {
+   "dur": 6.96,
+   "sha1": "444717f769c52f60981421dcfb77784e6a4560e4",
+   "bytes": 334124,
+   "file": "c3s3.wav"
+  },
+  "c3s4": {
+   "dur": 6.48,
+   "sha1": "8079b42bab528654850d7536666bf44b6736eff4",
+   "bytes": 311084,
+   "file": "c3s4.wav"
+  },
+  "c3s5": {
+   "dur": 8.0,
+   "sha1": "dae9ea0bdfe578181bff041c1f09a1553be8b88b",
+   "bytes": 384044,
+   "file": "c3s5.wav"
+  },
+  "c3s6": {
+   "dur": 7.6,
+   "sha1": "7a7e5811ff715a264eff81ab069ebf9d7fb0d0dc",
+   "bytes": 364844,
+   "file": "c3s6.wav"
+  },
+  "c4s1": {
+   "dur": 3.6,
+   "sha1": "04b9b8c482b1df957229689789926177508cbed9",
+   "bytes": 172844,
+   "file": "c4s1.wav"
+  },
+  "c4s2": {
+   "dur": 2.64,
+   "sha1": "a33dc55a96d426cb2a3daa1ee6ba91f58f019189",
+   "bytes": 126764,
+   "file": "c4s2.wav"
+  },
+  "c4s3": {
+   "dur": 4.56,
+   "sha1": "97d77118dced7059681fabd5d06abbf39ab63bfa",
+   "bytes": 218924,
+   "file": "c4s3.wav"
+  },
+  "c4s4": {
+   "dur": 6.48,
+   "sha1": "2af594145da0708f6c20386d8db2e3deb52dd22d",
+   "bytes": 311084,
+   "file": "c4s4.wav"
+  },
+  "c4s5": {
+   "dur": 6.8,
+   "sha1": "596c76741ab9c81ea602a222336220ae65a30dd8",
+   "bytes": 326444,
+   "file": "c4s5.wav"
+  },
+  "c5s1": {
+   "dur": 6.56,
+   "sha1": "74214afdb3b437b42356fe87ffdc3cd97f78977c",
+   "bytes": 314924,
+   "file": "c5s1.wav"
+  },
+  "c5s2": {
+   "dur": 5.6,
+   "sha1": "4d749588ca41942689b690af01b805d3de6dc499",
+   "bytes": 268844,
+   "file": "c5s2.wav"
+  },
+  "c5s3": {
+   "dur": 5.84,
+   "sha1": "1ec44337967dd37275dba932a011234333aadda4",
+   "bytes": 280364,
+   "file": "c5s3.wav"
+  },
+  "c5s4": {
+   "dur": 2.48,
+   "sha1": "8dfa543b0d2b151a28ed1fbe7a16de50f2a190fe",
+   "bytes": 119084,
+   "file": "c5s4.wav"
+  },
+  "c6s1": {
+   "dur": 5.84,
+   "sha1": "fa831c55263d58f4e2b627c15fd0a1c520ee3e99",
+   "bytes": 280364,
+   "file": "c6s1.wav"
+  },
+  "c6s2": {
+   "dur": 3.68,
+   "sha1": "8ad3dd145ae1f9decc28d78d85c231549684f338",
+   "bytes": 176684,
+   "file": "c6s2.wav"
+  },
+  "c6s3": {
+   "dur": 6.8,
+   "sha1": "152a16b92d8cf22c937d3eaab06316bde41ad3d8",
+   "bytes": 326444,
+   "file": "c6s3.wav"
+  },
+  "c6s4": {
+   "dur": 5.12,
+   "sha1": "876e4d67a13d40a4029c12eb1d212cf726d8bcd5",
+   "bytes": 245804,
+   "file": "c6s4.wav"
+  }
+ },
+ "chars_billed": 1984,
+ "voice": "longanhuan_v3.6",
+ "engine": "aliyun"
+}
