@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>迪拜实时天气 Dubai, UAE</title>
+<style>
+body{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;margin:0;background:linear-gradient(#4a90d9,#a8d0f0);color:#123;min-height:100vh}
+.w{max-width:560px;margin:auto;padding:20px}
+.card{background:#fffd;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px #0002}
+h1{margin:0 0 4px;font-size:22px}.sub{color:#567;font-size:13px}
+.big{font-size:56px;font-weight:600}.row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #eee}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:5px;text-align:center;border-bottom:1px solid #eee}
+.err{color:#b00}
+</style></head><body><div class="w">
+<div class="card"><h1>迪拜实时天气 · Dubai, UAE</h1><div class="sub">25.20°N, 55.27°E · 数据：Open-Meteo（每 15 分钟更新，页面每 10 分钟自动刷新）</div>
+<div id="now">加载中…</div></div>
+<div class="card"><b>未来 24 小时</b><table id="hr"></table></div>
+<div class="card"><b>未来 7 天</b><table id="d7"></table></div>
+</div>
+<script>
+const W={0:'☀️ 晴',1:'🌤 大致晴',2:'⛅ 多云',3:'☁️ 阴',45:'🌫 雾',48:'🌫 雾凇',51:'🌦 小毛毛雨',53:'🌦 毛毛雨',55:'🌧 大毛毛雨',61:'🌧 小雨',63:'🌧 中雨',65:'🌧 大雨',80:'🌦 阵雨',81:'🌧 强阵雨',82:'⛈ 暴雨',95:'⛈ 雷暴',96:'⛈ 雷暴伴冰雹',99:'⛈ 强雷暴伴冰雹'};
+const w=c=>W[c]??('代码 '+c);
+const U='https://api.open-meteo.com/v1/forecast?latitude=25.2048&longitude=55.2708&timezone=Asia%2FDubai'+
+ '&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_direction_10m,weather_code,pressure_msl,is_day'+
+ '&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,uv_index_max,sunrise,sunset&forecast_days=7';
+async function load(){try{
+ const j=await (await fetch(U)).json(), c=j.current;
+ document.getElementById('now').innerHTML=`<div class="big">${Math.round(c.temperature_2m)}°C</div><div style="font-size:20px">${w(c.weather_code)}</div>
+ <div class="row"><span>体感温度</span><span>${c.apparent_temperature} °C</span></div>
+ <div class="row"><span>相对湿度</span><span>${c.relative_humidity_2m} %</span></div>
+ <div class="row"><span>风速 / 风向</span><span>${c.wind_speed_10m} km/h / ${c.wind_direction_10m}°</span></div>
+ <div class="row"><span>气压</span><span>${c.pressure_msl} hPa</span></div>
+ <div class="row"><span>日出 / 日落</span><span>${j.daily.sunrise[0].slice(11)} / ${j.daily.sunset[0].slice(11)}</span></div>
+ <div class="sub">观测时间（迪拜当地，UTC+4）：${c.time.replace('T',' ')}</div>`;
+ const i0=j.hourly.time.findIndex(t=>t>=c.time.slice(0,13)+':00');
+ let h='<tr><th>时间</th><th>天气</th><th>温度</th><th>降水概率</th></tr>';
+ for(let i=i0;i<i0+24&&i<j.hourly.time.length;i+=2)h+=`<tr><td>${j.hourly.time[i].slice(11)}</td><td>${w(j.hourly.weather_code[i])}</td><td>${j.hourly.temperature_2m[i]}°</td><td>${j.hourly.precipitation_probability[i]}%</td></tr>`;
+ document.getElementById('hr').innerHTML=h;
+ let d='<tr><th>日期</th><th>天气</th><th>最低/最高</th><th>UV</th></tr>';
+ j.daily.time.forEach((t,k)=>d+=`<tr><td>${t.slice(5)}</td><td>${w(j.daily.weather_code[k])}</td><td>${j.daily.temperature_2m_min[k]}° / ${j.daily.temperature_2m_max[k]}°</td><td>${j.daily.uv_index_max[k]}</td></tr>`);
+ document.getElementById('d7').innerHTML=d;
+}catch(e){document.getElementById('now').innerHTML='<p class="err">加载失败：'+e+'</p>'}}
+load();setInterval(load,600000);
+</script></body></html>
