@@ -164,7 +164,7 @@ function applyFocus(s) {
 // ---- audio (the clock) -----------------------------------------------------------------------------------------
 const audio = new Audio(); audio.preload = 'auto';
 let speed = 1, i = 0, playing = false;
-let lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('arch.lang') || (/^zh/i.test(navigator.language || '') ? 'zh' : 'en');
+let lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('arch.lang') || 'en';
 if (!LANGS.includes(lang)) lang = 'en';
 let voice = VOICE_OF[lang];
 let capsOn = localStorage.getItem('arch.caps') !== '0';

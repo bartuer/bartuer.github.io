@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>在 Logit 上爬坡 · Hill climbing on the logit</title>
 <link rel="stylesheet" href="../../icons.css">
@@ -50,7 +50,7 @@ const $=s=>document.querySelector(s),TEST=new URLSearchParams(location.search).h
 const [SC,CS,TZ,TE]=await Promise.all(['script.json','cases.json','audio/zh/timing.json','audio/en/timing.json'].map(f=>fetch(f).then(r=>r.json())));
 const TIM={zh:TZ.clips,en:TE.clips};
 const S=SC.chapters.flatMap((c,ci)=>c.s.map(s=>({...s,ci,ch:c})));
-let lang=localStorage.getItem('hcl.lang')||'zh',voiceOn=localStorage.getItem('hcl.voice')!=='0',capsOn=localStorage.getItem('hcl.caps')!=='0',rate=1;
+let lang=localStorage.getItem('hcl.lang')||'en',voiceOn=localStorage.getItem('hcl.voice')!=='0',capsOn=localStorage.getItem('hcl.caps')!=='0',rate=1;
 const dur=i=>TIM[lang][S[i].id].dur, st0=()=>S.reduce((a,_,i)=>(a.push(i?a[i-1]+dur(i-1):0),a),[]), TOT=()=>S.reduce((a,_,i)=>a+dur(i),0);
 // ---------- world: x = logit, y = 6*theta; eps squashes the curve (grader noise beat) ----------
 const A0=1.23,B0=1.13,EPS=0.067,YS=6,sig=x=>1/(1+Math.exp(-x)),lg=p=>Math.log(p/(1-p));
